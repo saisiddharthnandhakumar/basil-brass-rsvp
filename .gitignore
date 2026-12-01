@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+/.swc
+
+# tasteskill screenshots
+/.taste-skill/inspect/
+/.taste-skill/before/
+/.taste-skill/after/
