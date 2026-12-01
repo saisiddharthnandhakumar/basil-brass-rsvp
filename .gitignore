@@ -45,3 +45,4 @@ next-env.d.ts
 /.taste-skill/inspect/
 /.taste-skill/before/
 /.taste-skill/after/
+!.env.example
