@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; background: #16201a; font-family: "DM Sans", sans-serif; overflow: hidden; }
+    #ck-world { position: absolute; inset: 0; background: #f7f9f7; }
+    .ck-title { position: absolute; left: 120px; top: 150px; width: 640px; font-size: 92px; line-height: 1.04; font-weight: 700; letter-spacing: -0.035em; color: #111a14; }
+    .ck-sub { position: absolute; left: 120px; top: 560px; width: 600px; font-size: 38px; line-height: 1.3; font-weight: 500; color: #59625b; }
+    .ck-sub b { color: #111a14; font-weight: 600; }
+    .w { display: inline-block; }
+    #ck-panel { position: absolute; left: 820px; top: 140px; width: 980px; padding: 44px 48px; background: #fff; border: 1px solid #e4e7e4; border-radius: 14px; }
+    .ck-file { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; color: #111a14; }
+    
+    .ck-notice { margin-top: 28px; padding: 30px 34px; border-radius: 10px; background: #ffedea; color: #831c1e; }
+    .ck-head { font-size: 32px; font-weight: 700; letter-spacing: -0.01em; }
+    .ck-note { margin-top: 8px; font-size: 26px; }
+    .ck-list { margin-top: 18px; padding-left: 34px; font-size: 28px; line-height: 1.35; list-style: decimal; }
+    .ck-list li { margin-top: 10px; }
+  </style>
+  <div id="root" data-composition-id="checked" data-width="1920" data-height="1080">
+    <div id="ck-scene" data-hold class="clip" data-start="0" data-duration="9" style="position:absolute;inset:0">
+      <div id="ck-world">
+        <h1 class="ck-title" id="ck-title"><span class="w">Every</span> <span class="w">file</span> <span class="w">is</span> <span class="w">checked</span> <span class="w">before</span> <span class="w">anyone</span> <span class="w">is</span> <span class="w">emailed</span></h1>
+        <p class="ck-sub" id="ck-sub">A broken file reaches <b>no guest</b>. The host gets an email saying exactly what to fix.</p>
+        <div id="ck-panel">
+          <div class="ck-file">
+            <svg width="30" height="36" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#ffedea" stroke="#b4232a" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="#b4232a" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            guest-list-draft.xlsx
+          </div>
+          <div class="ck-notice">
+            <p class="ck-head">Upload rejected. No emails went to guests.</p>
+            <p class="ck-note">The host has been emailed this list of fixes.</p>
+            <ol class="ck-list" id="ck-list">
+              <li>venue_capacity must be a whole number greater than 0 (got “0”).</li>
+              <li>Row 3 (G002): email is missing.</li>
+              <li>Row 5 (G004): vip must be Yes or No (got “maybe”).</li>
+              <li>Row 7 (G002): guest_id G002 is used twice (rows 3 and 7).</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // iris from the clicked button onto the app's ground
+    tl.fromTo("#ck-world", { clipPath: "circle(0px at 960px 540px)" }, { clipPath: "circle(1400px at 960px 540px)", duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#ck-title .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.08, ease: "power2.out" }, 0.45);
+    tl.fromTo("#ck-panel", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.3);
+    tl.fromTo("#ck-list li", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.45, ease: "expo.out" }, 2.4);
+    tl.fromTo("#ck-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 4.6);
+    // whip out to the left
+    tl.to("#ck-world", { x: -1920, filter: "blur(14px)", duration: 0.35, ease: "power3.in" }, 8.55);
+    window.__timelines["checked"] = tl;
+  </script>
+</template>

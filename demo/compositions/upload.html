@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; background: #f7f9f7; font-family: "DM Sans", sans-serif; overflow: hidden; }
+    /* Screen space: the 1600 x 1000 capture shown at 1920 x 1200 (x1.2). */
+    #up-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; transform-origin: 0 0; }
+    #up-shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; }
+    /* the real "file chosen" state of the dropzone, laid over the dropzone (x 347–1142, y 261–691) */
+    #up-ready { position: absolute; left: 349px; top: 263px; width: 791px; height: 426px; border-radius: 8px; background: #eef5ef; border: 2px dashed #2f6e3b; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+    .up-ready-title { font-size: 26px; font-weight: 600; color: #111a14; }
+    .up-ready-sub { margin-top: 8px; font-size: 19px; color: #59625b; }
+    .up-chip-in { margin-top: 18px; display: inline-flex; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 7px; background: #fff; border: 1px solid #e4e7e4; font-size: 17px; font-weight: 500; color: #111a14; }
+    .up-chip-in span { color: #59625b; font-weight: 400; }
+    #up-btn { position: absolute; left: 983px; top: 717px; width: 160px; height: 52px; border-radius: 7px; background: #16201a; color: #fff; font-size: 17px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+    /* the file the cursor carries */
+    #up-file { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: #fff; border: 1px solid #e4e7e4; border-radius: 12px; box-shadow: 0 24px 48px rgba(17, 26, 20, 0.12); font-size: 26px; font-weight: 600; color: #111a14; }
+    .xl { width: 40px; height: 48px; flex: none; }
+    #up-cursor { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+    #up-cap { position: absolute; left: 96px; bottom: 72px; padding: 22px 32px; background: #111a14; color: #f7f9f7; border-radius: 12px; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
+    #up-iris { position: absolute; inset: 0; background: #16201a; }
+  </style>
+  <div id="root" data-composition-id="upload" data-width="1920" data-height="1080">
+    <div id="up-stage" class="clip" data-start="0" data-duration="9" style="position:absolute;inset:0">
+      <div id="up-cam">
+        <img id="up-shot" src="assets/screens/home.png" alt="Basil and Brass RSVP desk home page" />
+        <div id="up-ready">
+          <div class="up-ready-title">Ready to send</div>
+          <div class="up-ready-sub">Check it is the right event, then start the run.</div>
+          <div class="up-chip-in">annual-client-dinner.xlsx <span>7.3 KB</span></div>
+        </div>
+        <div id="up-btn">Start RSVP run</div>
+      </div>
+      <div id="up-file">
+        <svg class="xl" viewBox="0 0 40 48" aria-hidden="true"><path d="M4 2h22l10 10v34H4z" fill="#eef5ef" stroke="#2f6e3b" stroke-width="2.5" stroke-linejoin="round"/><path d="M26 2v10h10" fill="none" stroke="#2f6e3b" stroke-width="2.5" stroke-linejoin="round"/><path d="M11 22h18M11 29h18M11 36h12M20 18v22" stroke="#2f6e3b" stroke-width="2.2" stroke-linecap="round"/></svg>
+        annual-client-dinner.xlsx
+      </div>
+      <svg id="up-cursor" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6v46l12-11 8 18 8-3.5-8-17.5h16z" fill="#fff" stroke="#111a14" stroke-width="2.4" stroke-linejoin="round"/></svg>
+      <div id="up-cap">The host uploads one spreadsheet</div>
+    </div>
+    <div id="up-iris" class="clip" data-start="8.65" data-duration="0.35"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // establish the workspace
+    tl.fromTo("#up-cam", { scale: 1.04, x: -20, y: -10 }, { scale: 1, x: 0, y: 0, duration: 0.9, ease: "expo.out" }, 0);
+    tl.fromTo("#up-cap", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.5);
+    tl.set("#up-ready", { opacity: 0 }, 0);
+    tl.set("#up-btn", { opacity: 0 }, 0);
+    // the cursor brings the file in from the right and drops it on the dropzone
+    tl.fromTo("#up-cursor", { x: 2000, y: 760 }, { x: 760, y: 470, duration: 1.5, ease: "power3.out" }, 1.0);
+    tl.fromTo("#up-file", { x: 1900, y: 660, opacity: 1 }, { x: 560, y: 380, duration: 1.5, ease: "power3.out" }, 1.0);
+    tl.to("#up-file", { scale: 0.9, opacity: 0, duration: 0.3, ease: "power3.in" }, 2.85);
+    tl.to("#up-ready", { opacity: 1, duration: 0.25 }, 2.9);
+    tl.to("#up-btn", { opacity: 1, duration: 0.2 }, 3.0);
+    // push in on the dropzone (centre 745,476 -> frame centre at x1.6)
+    tl.to("#up-cam", { scale: 1.6, x: -232, y: -222, duration: 1.1, ease: "power2.inOut" }, 3.3);
+    tl.to("#up-cursor", { x: 1180, y: 760, duration: 1.1, ease: "power2.inOut" }, 3.3);
+    tl.to("#up-cap", { opacity: 0, filter: "blur(8px)", duration: 0.15 }, 3.3);
+    // travel to the button (1063,742) and click it
+    tl.to("#up-cam", { x: -741, y: -647, duration: 1.0, ease: "power2.inOut" }, 5.2);
+    tl.to("#up-cursor", { x: 952, y: 532, duration: 1.0, ease: "power2.inOut" }, 5.2);
+    tl.to("#up-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 6.75);
+    tl.to("#up-btn", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.83);
+    tl.to("#up-cursor", { scale: 0.9, duration: 0.08 }, 6.75);
+    tl.to("#up-cursor", { scale: 1, duration: 0.12 }, 6.83);
+    // zoom through the button: its fill becomes the next frame
+    tl.to("#up-cam", { scale: 6, x: 960 - 6 * 1063, y: 540 - 6 * 742, duration: 0.75, ease: "power3.in" }, 7.9);
+    tl.fromTo("#up-iris", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.in" }, 0);
+    window.__timelines["upload"] = tl;
+  </script>
+</template>

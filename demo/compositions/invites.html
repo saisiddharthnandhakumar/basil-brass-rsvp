@@ -1,0 +1,64 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; background: #f7f9f7; font-family: "DM Sans", sans-serif; overflow: hidden; }
+    .iv-title { position: absolute; left: 120px; top: 96px; font-size: 76px; font-weight: 700; letter-spacing: -0.035em; color: #111a14; }
+    .w { display: inline-block; }
+    /* the Guests sheet */
+    #iv-sheet { position: absolute; left: 120px; top: 250px; width: 700px; background: #fff; border: 1px solid #e4e7e4; border-radius: 14px; padding: 18px 30px; }
+    .iv-row { display: flex; align-items: center; gap: 18px; height: 108px; border-bottom: 1px solid #eff1ef; font-size: 30px; color: #111a14; }
+    .iv-row:last-child { border-bottom: 0; }
+    .iv-id { width: 84px; color: #59625b; font-size: 28px; font-variant-numeric: tabular-nums; }
+    .iv-name { flex: 1; font-weight: 600; }
+    .iv-vip { padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px #b9d6be; color: #1b4424; font-size: 26px; font-weight: 600; }
+    .iv-sent { width: 120px; text-align: right; color: #2f6e3b; font-size: 28px; font-weight: 600; }
+    /* the invite as it lands in Neha's inbox */
+    #iv-mail { position: absolute; left: 900px; top: 250px; width: 900px; background: #fff; border: 1px solid #e4e7e4; border-radius: 14px; padding: 40px 48px; color: #111a14; }
+    .iv-meta { font-size: 28px; color: #59625b; line-height: 1.5; }
+    .iv-meta b { color: #111a14; font-weight: 600; }
+    .iv-subj { margin-top: 14px; font-size: 34px; font-weight: 700; letter-spacing: -0.015em; }
+    .iv-body { margin-top: 26px; padding-top: 26px; border-top: 1px solid #eff1ef; font-size: 27px; line-height: 1.42; }
+    .iv-body ol { margin: 12px 0 0 34px; }
+    .iv-q { color: #111a14; }
+    .iv-hint { margin-top: 16px; color: #59625b; }
+  </style>
+  <div id="root" data-composition-id="invites" data-width="1920" data-height="1080">
+    <div id="iv-scene" data-hold class="clip" data-start="0" data-duration="9" style="position:absolute;inset:0">
+      <h1 class="iv-title" id="iv-title"><span class="w">Six</span> <span class="w">guests.</span> <span class="w">Six</span> <span class="w">real</span> <span class="w">emails</span> <span class="w">from</span> <span class="w">Gmail</span></h1>
+      <div id="iv-sheet">
+        <div class="iv-row"><span class="iv-id">G001</span><span class="iv-name">Neha Joshi</span><span class="iv-vip">VIP</span><span class="iv-sent">Sent</span></div>
+        <div class="iv-row"><span class="iv-id">G002</span><span class="iv-name">Arjun Mehta</span><span class="iv-sent">Sent</span></div>
+        <div class="iv-row"><span class="iv-id">G003</span><span class="iv-name">Priya Kulkarni</span><span class="iv-sent">Sent</span></div>
+        <div class="iv-row"><span class="iv-id">G004</span><span class="iv-name">Rohan Deshpande</span><span class="iv-sent">Sent</span></div>
+        <div class="iv-row"><span class="iv-id">G005</span><span class="iv-name">Ananya Iyer</span><span class="iv-vip">VIP</span><span class="iv-sent">Sent</span></div>
+        <div class="iv-row"><span class="iv-id">G006</span><span class="iv-name">Vikram Patil</span><span class="iv-sent">Sent</span></div>
+      </div>
+      <div id="iv-mail">
+        <p class="iv-meta"><b>Basil &amp; Brass Events</b> to Neha Joshi · 10:06 pm</p>
+        <p class="iv-subj">[EV-01] RSVP: Annual Client Dinner</p>
+        <div class="iv-body">
+          <p>Hi Neha,</p>
+          <p style="margin-top:12px">You're invited to Annual Client Dinner. Could you reply to this email and let us know:</p>
+          <ol>
+            <li class="iv-q">Are you coming?</li>
+            <li class="iv-q">Are you bringing anyone? If so, how many people?</li>
+            <li class="iv-q">Any dietary requirements, for you or anyone you bring?</li>
+          </ol>
+          <p class="iv-hint">If you'd rather not get any more emails about this event, just reply "stop".</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#iv-scene", { x: 1920, filter: "blur(14px)" }, { x: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#iv-title .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.07 }, 0.4);
+    tl.fromTo(".iv-row", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, stagger: 0.08, ease: "expo.out" }, 0.6);
+    tl.set(".iv-sent", { opacity: 0 }, 0);
+    tl.fromTo(".iv-sent", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.32, ease: "expo.out" }, 1.9);
+    // the first invite lands, then its questions are read
+    tl.fromTo("#iv-mail", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 2.4);
+    tl.fromTo(".iv-q", { color: "#a8b0aa" }, { color: "#111a14", duration: 0.3, stagger: 0.55 }, 4.0);
+    window.__timelines["invites"] = tl;
+  </script>
+</template>

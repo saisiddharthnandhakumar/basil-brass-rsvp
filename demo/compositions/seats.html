@@ -1,0 +1,36 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; background: #f7f9f7; font-family: "DM Sans", sans-serif; overflow: hidden; }
+    /* the live dashboard capture (1600 x 1000 css) at x1.2 */
+    #st-cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; transform-origin: 0 0; }
+    #st-shot { position: absolute; left: 0; top: 0; width: 1920px; height: 1200px; }
+    /* a basil ring drawn around the waitlist line of the real screen (film x 347–1268, y 457–507) */
+    #st-ring { position: absolute; left: 340px; top: 452px; width: 935px; height: 60px; border-radius: 10px; box-shadow: 0 0 0 3px #2f6e3b; }
+    .st-cap { position: absolute; left: 96px; bottom: 72px; padding: 22px 32px; background: #111a14; color: #f7f9f7; border-radius: 12px; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
+  </style>
+  <div id="root" data-composition-id="seats" data-width="1920" data-height="1080">
+    <div id="st-scene" data-hold class="clip" data-start="0" data-duration="12" style="position:absolute;inset:0">
+      <div id="st-cam">
+        <img id="st-shot" src="assets/screens/run-live.png" alt="Live RSVP dashboard for Annual Client Dinner" />
+        <div id="st-ring"></div>
+      </div>
+      <div class="st-cap" id="st-cap1">The host watches it live</div>
+      <div class="st-cap" id="st-cap2">4 seats, plus-ones included. VIPs first</div>
+      <div class="st-cap" id="st-cap3">Arjun said yes last, so he is waitlisted</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#st-cam", { scale: 1.05, x: 0, y: 0 }, { scale: 1, duration: 0.8, ease: "expo.out" }, 0);
+    tl.fromTo("#st-cap1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 0.6);
+    tl.to("#st-cap1", { opacity: 0, filter: "blur(8px)", duration: 0.15 }, 2.6);
+    // push onto the Seats panel (centre 808,462) at x1.55
+    tl.to("#st-cam", { scale: 1.55, x: 960 - 1.55 * 808, y: 540 - 1.55 * 462, duration: 1.2, ease: "power2.inOut" }, 2.4);
+    tl.fromTo("#st-cap2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 3.8);
+    tl.to("#st-cap2", { opacity: 0, filter: "blur(8px)", duration: 0.15 }, 7.0);
+    tl.fromTo("#st-ring", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 7.1);
+    tl.fromTo("#st-cap3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 7.3);
+    window.__timelines["seats"] = tl;
+  </script>
+</template>

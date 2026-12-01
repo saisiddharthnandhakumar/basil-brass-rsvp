@@ -46,3 +46,10 @@ next-env.d.ts
 /.taste-skill/before/
 /.taste-skill/after/
 !.env.example
+
+# demo video build output and installed agent skills
+/demo/renders/
+/demo/.hyperframes/
+/demo/node_modules/
+/.claude/skills/
+skills-lock.json

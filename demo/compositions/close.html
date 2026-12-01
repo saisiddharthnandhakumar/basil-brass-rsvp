@@ -1,0 +1,65 @@
+<template>
+  <style>
+    @font-face { font-family: "DM Sans"; src: url("assets/fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 100 1000; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+    #root { position: absolute; inset: 0; background: #f7f9f7; font-family: "DM Sans", sans-serif; overflow: hidden; }
+    #cl-clock { position: absolute; left: 100px; top: 86px; display: flex; align-items: baseline; gap: 20px; }
+    .cl-clock-label { font-size: 34px; color: #59625b; font-weight: 500; }
+    .cl-tick { opacity: 0; position: absolute; left: 0; top: 0; font-size: 72px; font-weight: 700; letter-spacing: -0.03em; color: #111a14; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cl-ticks { position: relative; width: 520px; height: 80px; }
+    .cl-mail { position: absolute; background: #fff; border: 1px solid #e4e7e4; border-radius: 14px; padding: 34px 40px; color: #111a14; }
+    .cl-meta { font-size: 26px; color: #59625b; }
+    .cl-meta b { color: #111a14; font-weight: 600; }
+    .cl-subj { margin-top: 10px; font-size: 32px; font-weight: 700; letter-spacing: -0.015em; }
+    .cl-body { margin-top: 20px; padding-top: 20px; border-top: 1px solid #eff1ef; font-size: 25px; line-height: 1.42; }
+    #cl-esc { left: 100px; top: 240px; width: 760px; }
+    .cl-flag { color: #831c1e; }
+    #cl-final { left: 920px; top: 120px; width: 900px; }
+    .cl-report { margin-top: 18px; padding: 22px 26px; border-radius: 10px; background: #f7f9f7; border: 1px solid #e4e7e4; font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 28px; line-height: 1.38; white-space: pre; }
+    .cl-line { display: block; min-height: 1.38em; }
+    .cl-hi { color: #2f6e3b; font-weight: 700; }
+    #cl-wait { position: absolute; left: 100px; top: 760px; width: 760px; padding: 22px 28px; border-radius: 12px; background: #fff7e6; color: #8a3c0b; font-size: 26px; line-height: 1.35; box-shadow: inset 0 0 0 1.5px #f6dfae; }
+    #cl-cap { position: absolute; left: 100px; bottom: 64px; padding: 22px 32px; background: #111a14; color: #f7f9f7; border-radius: 12px; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
+  </style>
+  <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
+    <div id="cl-scene" data-hold class="clip" data-start="0" data-duration="13" style="position:absolute;inset:0">
+      <div id="cl-clock">
+        <span class="cl-clock-label">RSVP window</span>
+        <div class="cl-ticks">
+          <span class="cl-tick" id="t3" style="opacity:1">0:03</span><span class="cl-tick" id="t2">0:02</span><span class="cl-tick" id="t1">0:01</span><span class="cl-tick" id="t0">Closed 10:11 pm</span>
+        </div>
+      </div>
+      <div class="cl-mail" id="cl-esc">
+        <p class="cl-meta"><b>RSVP desk</b> to the host · 10:11 pm</p>
+        <p class="cl-subj">[EV-01] <span class="cl-flag">ESCALATION</span> [G005]</p>
+        <div class="cl-body">
+          <p>VIP guest has not replied: G005 (Ananya Iyer)</p>
+          <p style="margin-top:12px">They are NOT counted in the final headcount. It is your call whether to follow up with them personally.</p>
+        </div>
+      </div>
+      <div id="cl-wait">Arjun (G002) is emailed that he is on the waitlist, at the same minute.</div>
+      <div class="cl-mail" id="cl-final">
+        <p class="cl-meta"><b>RSVP desk</b> to the host · 10:11 pm</p>
+        <p class="cl-subj">[EV-01] Final headcount</p>
+        <div class="cl-report"><span class="cl-line">G001 | ATTENDING | 2</span><span class="cl-line">G002 | WAITLISTED | 0</span><span class="cl-line">G003 | DECLINED | 0</span><span class="cl-line">G004 | ATTENDING | 2</span><span class="cl-line">G005 | NO_REPLY | 0</span><span class="cl-line">G006 | DECLINED | 0</span><span class="cl-line"> </span><span class="cl-line" id="cl-total">Total headcount: 4 (including plus-ones)</span><span class="cl-line"> </span><span class="cl-line">Dietary requirements:</span><span class="cl-line" id="cl-d1">Vegetarian: 2</span><span class="cl-line" id="cl-d2">Jain: 1</span></div>
+      </div>
+      <div id="cl-cap">One email to the host. Never the caterer.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // the window runs out
+    tl.set("#t3", { opacity: 0 }, 0.45); tl.set("#t2", { opacity: 1 }, 0.45);
+    tl.set("#t2", { opacity: 0 }, 0.9);  tl.set("#t1", { opacity: 1 }, 0.9);
+    tl.set("#t1", { opacity: 0 }, 1.35);
+    tl.fromTo("#t0", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 1.35);
+    // escalation first, straight away
+    tl.fromTo("#cl-esc", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.8);
+    // then the one Final headcount email, line by line
+    tl.fromTo("#cl-final", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 3.6);
+    tl.fromTo("#cl-final .cl-line", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.28 }, 4.4);
+    tl.to(["#cl-total", "#cl-d1", "#cl-d2"], { color: "#2f6e3b", duration: 0.3 }, 8.0);
+    tl.fromTo("#cl-wait", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 8.6);
+    tl.fromTo("#cl-cap", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 9.6);
+    window.__timelines["close"] = tl;
+  </script>
+</template>
