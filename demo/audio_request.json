@@ -1,0 +1,18 @@
+{
+  "provider": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "lang": "en",
+  "style": "A friendly student presenting their own product demo, with a natural Indian English accent. Calm, clear and confident, at a relaxed pace, with a short pause between sentences.",
+  "lines": [
+    { "id": "hook", "text": "One event in three gets the wrong headcount. The caterer over-orders, and that costs forty to sixty thousand rupees, every time." },
+    { "id": "upload", "text": "So I built an RSVP desk. The host uploads one spreadsheet, with the guest list and the event details, and starts the run." },
+    { "id": "checked", "text": "Every file is checked first. If anything is wrong, no guest is emailed, and the host is told exactly what to fix." },
+    { "id": "invites", "text": "A good file sends every guest a real invite from Gmail, asking three things: are you coming, how many are you bringing, and any dietary needs." },
+    { "id": "replies", "text": "Guests reply in their own words, even in Hinglish. Gemini reads each reply, and the rules decide what happens. A maybe gets exactly one clarifying email. Stop emailing me means never again. And a silent guest gets at most two reminders." },
+    { "id": "seats", "text": "The host can watch it live. Plus-ones take seats, and VIPs are seated first, then everyone else in reply order. Arjun said yes last, so he is waitlisted, and he is told so." },
+    { "id": "close", "text": "When the window closes, a VIP who never replied is escalated to the host straight away. Then the host gets one final headcount email, with the total and every dietary need. It never goes to the caterer." },
+    { "id": "end", "text": "That's the Basil and Brass RSVP desk, live on Vercel. Thanks for watching." }
+  ],
+  "bgm": { "mode": "none" }
+}

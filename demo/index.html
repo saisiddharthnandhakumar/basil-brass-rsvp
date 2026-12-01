@@ -19,16 +19,24 @@
     </style>
   </head>
   <body>
-    <!-- Basil & Brass RSVP desk: one real event (EV-01, run live on 1 Dec 2026), start to finish. Picture track for a voiceover (NARRATION.md). -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="84" data-width="1920" data-height="1080">
-      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="upload" data-composition-id="upload" data-composition-src="compositions/upload.html" data-start="7" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="checked" data-composition-id="checked" data-composition-src="compositions/checked.html" data-start="16" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="invites" data-composition-id="invites" data-composition-src="compositions/invites.html" data-start="25" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="replies" data-composition-id="replies" data-composition-src="compositions/replies.html" data-start="34" data-duration="19" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="seats" data-composition-id="seats" data-composition-src="compositions/seats.html" data-start="53" data-duration="12" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="65" data-duration="13" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
-      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="78" data-duration="6" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    <!-- Basil & Brass RSVP desk: one real event (EV-01, run live on 1 Dec 2026), start to finish. Narrated with a Gemini TTS voice (audio_request.json); the script is in NARRATION.md. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="94.1" data-width="1920" data-height="1080">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="10.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="upload" data-composition-id="upload" data-composition-src="compositions/upload.html" data-start="10.5" data-duration="9.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="checked" data-composition-id="checked" data-composition-src="compositions/checked.html" data-start="20.3" data-duration="9" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="invites" data-composition-id="invites" data-composition-src="compositions/invites.html" data-start="29.3" data-duration="10.8" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="replies" data-composition-id="replies" data-composition-src="compositions/replies.html" data-start="40.1" data-duration="19" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="seats" data-composition-id="seats" data-composition-src="compositions/seats.html" data-start="59.1" data-duration="13.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="72.6" data-duration="15" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="vo-hook" class="clip" src="assets/voice/hook.wav" data-start="0.3" data-duration="9.46" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-upload" class="clip" src="assets/voice/upload.wav" data-start="10.8" data-duration="8.74" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-checked" class="clip" src="assets/voice/checked.wav" data-start="20.6" data-duration="8.00" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-invites" class="clip" src="assets/voice/invites.wav" data-start="29.6" data-duration="9.82" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-replies" class="clip" src="assets/voice/replies.wav" data-start="40.4" data-duration="17.85" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-seats" class="clip" src="assets/voice/seats.wav" data-start="59.4" data-duration="12.50" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-close" class="clip" src="assets/voice/close.wav" data-start="72.9" data-duration="13.31" data-track-index="1" data-volume="0.84"></audio>
+      <audio id="vo-end" class="clip" src="assets/voice/end.wav" data-start="87.9" data-duration="5.08" data-track-index="1" data-volume="0.84"></audio>
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html" data-start="87.6" data-duration="6.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

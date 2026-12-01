@@ -21,7 +21,7 @@
     #cl-cap { position: absolute; left: 100px; bottom: 64px; padding: 22px 32px; background: #111a14; color: #f7f9f7; border-radius: 12px; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; }
   </style>
   <div id="root" data-composition-id="close" data-width="1920" data-height="1080">
-    <div id="cl-scene" data-hold class="clip" data-start="0" data-duration="13" style="position:absolute;inset:0">
+    <div id="cl-scene" data-hold class="clip" data-start="0" data-duration="15" style="position:absolute;inset:0">
       <div id="cl-clock">
         <span class="cl-clock-label">RSVP window</span>
         <div class="cl-ticks">
@@ -36,7 +36,7 @@
           <p style="margin-top:12px">They are NOT counted in the final headcount. It is your call whether to follow up with them personally.</p>
         </div>
       </div>
-      <div id="cl-wait">Arjun (G002) is emailed that he is on the waitlist, at the same minute.</div>
+      <div id="cl-wait">Arjun (G002) is emailed that he is waitlisted.</div>
       <div class="cl-mail" id="cl-final">
         <p class="cl-meta"><b>RSVP desk</b> to the host · 10:11 pm</p>
         <p class="cl-subj">[EV-01] Final headcount</p>
@@ -55,11 +55,11 @@
     // escalation first, straight away
     tl.fromTo("#cl-esc", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out" }, 1.8);
     // then the one Final headcount email, line by line
-    tl.fromTo("#cl-final", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 3.6);
-    tl.fromTo("#cl-final .cl-line", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.28 }, 4.4);
-    tl.to(["#cl-total", "#cl-d1", "#cl-d2"], { color: "#2f6e3b", duration: 0.3 }, 8.0);
-    tl.fromTo("#cl-wait", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 8.6);
-    tl.fromTo("#cl-cap", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 9.6);
+    tl.fromTo("#cl-final", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.8, ease: "expo.out" }, 6.6);
+    tl.fromTo("#cl-final .cl-line", { opacity: 0 }, { opacity: 1, duration: 0.12, stagger: 0.25 }, 7.2);
+    tl.to(["#cl-total", "#cl-d1", "#cl-d2"], { color: "#2f6e3b", duration: 0.3 }, 10.4);
+    tl.fromTo("#cl-wait", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 10.6);
+    tl.fromTo("#cl-cap", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 11.6);
     window.__timelines["close"] = tl;
   </script>
 </template>

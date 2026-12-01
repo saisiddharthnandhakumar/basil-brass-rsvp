@@ -20,7 +20,7 @@
     #up-iris { position: absolute; inset: 0; background: #16201a; }
   </style>
   <div id="root" data-composition-id="upload" data-width="1920" data-height="1080">
-    <div id="up-stage" class="clip" data-start="0" data-duration="9" style="position:absolute;inset:0">
+    <div id="up-stage" class="clip" data-start="0" data-duration="9.8" style="position:absolute;inset:0">
       <div id="up-cam">
         <img id="up-shot" src="assets/screens/home.png" alt="Basil and Brass RSVP desk home page" />
         <div id="up-ready">
@@ -37,7 +37,7 @@
       <svg id="up-cursor" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 6v46l12-11 8 18 8-3.5-8-17.5h16z" fill="#fff" stroke="#111a14" stroke-width="2.4" stroke-linejoin="round"/></svg>
       <div id="up-cap">The host uploads one spreadsheet</div>
     </div>
-    <div id="up-iris" class="clip" data-start="8.65" data-duration="0.35"></div>
+    <div id="up-iris" class="clip" data-start="9.45" data-duration="0.35"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -57,14 +57,14 @@
     tl.to("#up-cursor", { x: 1180, y: 760, duration: 1.1, ease: "power2.inOut" }, 3.3);
     tl.to("#up-cap", { opacity: 0, filter: "blur(8px)", duration: 0.15 }, 3.3);
     // travel to the button (1063,742) and click it
-    tl.to("#up-cam", { x: -741, y: -647, duration: 1.0, ease: "power2.inOut" }, 5.2);
-    tl.to("#up-cursor", { x: 952, y: 532, duration: 1.0, ease: "power2.inOut" }, 5.2);
-    tl.to("#up-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 6.75);
-    tl.to("#up-btn", { scale: 1, duration: 0.12, ease: "power2.out" }, 6.83);
-    tl.to("#up-cursor", { scale: 0.9, duration: 0.08 }, 6.75);
-    tl.to("#up-cursor", { scale: 1, duration: 0.12 }, 6.83);
+    tl.to("#up-cam", { x: -741, y: -647, duration: 1.0, ease: "power2.inOut" }, 6.2);
+    tl.to("#up-cursor", { x: 952, y: 532, duration: 1.0, ease: "power2.inOut" }, 6.2);
+    tl.to("#up-btn", { scale: 0.94, duration: 0.08, ease: "power2.in" }, 7.95);
+    tl.to("#up-btn", { scale: 1, duration: 0.12, ease: "power2.out" }, 8.03);
+    tl.to("#up-cursor", { scale: 0.9, duration: 0.08 }, 7.95);
+    tl.to("#up-cursor", { scale: 1, duration: 0.12 }, 8.03);
     // zoom through the button: its fill becomes the next frame
-    tl.to("#up-cam", { scale: 6, x: 960 - 6 * 1063, y: 540 - 6 * 742, duration: 0.75, ease: "power3.in" }, 7.9);
+    tl.to("#up-cam", { scale: 6, x: 960 - 6 * 1063, y: 540 - 6 * 742, duration: 0.75, ease: "power3.in" }, 8.75);
     tl.fromTo("#up-iris", { opacity: 0 }, { opacity: 1, duration: 0.25, ease: "power2.in" }, 0);
     window.__timelines["upload"] = tl;
   </script>

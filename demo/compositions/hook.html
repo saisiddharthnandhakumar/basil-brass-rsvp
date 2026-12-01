@@ -6,22 +6,22 @@
     .hk-lines { position: absolute; left: 160px; top: 230px; width: 1600px; }
     .hk-big { color: #f7f9f7; font-size: 132px; line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
     .hk-cost { margin-top: 64px; color: #d4e7d7; font-size: 58px; line-height: 1.15; font-weight: 500; letter-spacing: -0.015em; }
-    .hk-cost b { color: #f7f9f7; font-weight: 700; }
+    .hk-cost b { color: #d4e7d7; font-weight: 700; }
     .w { display: inline-block; }
     #hk-flood { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #f7f9f7; }
   </style>
   <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
-    <div id="hk-text" class="clip hk-lines" data-start="0" data-duration="7">
+    <div id="hk-text" data-hold class="clip hk-lines" data-start="0" data-duration="10.5">
       <div class="hk-big">
         <span class="w">One</span> <span class="w">event</span> <span class="w">in</span> <span class="w">three</span><br />
         <span class="w">gets</span> <span class="w">the</span> <span class="w">wrong</span> <span class="w">headcount</span>
       </div>
       <p class="hk-cost">
         <span class="w">The</span> <span class="w">caterer</span> <span class="w">over-orders</span> <span class="w">and</span>
-        <span class="w"><b>₹40,000–60,000</b></span> <span class="w">is</span> <span class="w">lost</span>
+        <span class="w"><b id="hk-amount">₹40,000–60,000</b></span> <span class="w">is</span> <span class="w">lost</span>
       </p>
     </div>
-    <div id="hk-flood" class="clip" data-start="5.9" data-duration="1.1"></div>
+    <div id="hk-flood" class="clip" data-start="9.7" data-duration="0.8"></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -29,9 +29,11 @@
     const cost = document.querySelectorAll("#root .hk-cost .w");
     // line 1 is on screen from frame 0 (the thumbnail); line 2 arrives word by word
     tl.fromTo(Array.from(big).slice(4), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.11, ease: "power2.out" }, 0.5);
-    tl.fromTo(cost, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" }, 2.6);
+    tl.fromTo(cost, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.09, ease: "power2.out" }, 4.0);
+    // the amount lights up as it is said
+    tl.fromTo("#hk-amount", { color: "#d4e7d7" }, { color: "#f2d58a", duration: 0.3 }, 6.5);
     // the app's ground floods up from the bottom and becomes the next world
-    tl.fromTo("#hk-flood", { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "power2.inOut" }, 6.0);
+    tl.fromTo("#hk-flood", { yPercent: 100 }, { yPercent: 0, duration: 0.75, ease: "power2.inOut" }, 9.72);
     window.__timelines["hook"] = tl;
   </script>
 </template>

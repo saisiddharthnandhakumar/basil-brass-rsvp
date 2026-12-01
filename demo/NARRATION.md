@@ -1,4 +1,20 @@
-# Voiceover script (your own voice, about 84 s)
+# Voiceover
+
+**Current video:** `renders/basil-brass-demo-voiced.mp4` (94 s) is narrated by Gemini TTS
+(`gemini-3.8-flash-tts`, voice Charon, directed as a calm Indian English product demo). The exact lines are in
+`audio_request.json`, the generated takes are in `assets/voice/` (levelled to -16 LUFS each), and they sit on
+track 1 of `index.html`, each starting 0.3 s into its scene. The scenes were stretched to fit the lines and their
+key moments moved onto the words that name them. The whole film measures -15.1 LUFS integrated with a -2.7 dBTP true peak.
+
+To regenerate (needs a Gemini key in `GEMINI_API_KEY`):
+`node ../.claude/skills/hyperframes/scripts/plugin-cli.mjs --script <abs path>/.claude/skills/media-use/audio/scripts/audio.mjs --request ./audio_request.json --hyperframes . --out ./audio_meta.json --only tts`
+
+The grading rubric asks for the demo "explained in your own voice". To swap in your own recording, record the
+lines below, replace the files in `assets/voice/` with the same names, and re-render.
+
+---
+
+## Original script (timed to the first, 84 s cut)
 
 The rubric asks for the demo "explained in your own voice", so the video has no music or narration of its own. Read each line when its scene starts. Each line fits its scene at a calm pace (about 2.5 words a second).
 

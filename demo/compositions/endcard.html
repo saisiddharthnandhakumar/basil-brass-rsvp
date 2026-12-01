@@ -11,7 +11,7 @@
     #ec-url span { display: inline-block; padding: 18px 34px; border-radius: 12px; background: #f7f9f7; color: #1b4424; }
   </style>
   <div id="root" data-composition-id="endcard" data-width="1920" data-height="1080">
-    <div id="ec-scene" class="clip" data-start="0" data-duration="6" style="position:absolute;inset:0">
+    <div id="ec-scene" class="clip" data-start="0" data-duration="6.5" style="position:absolute;inset:0">
       <div id="ec-field"></div>
       <div class="ec-lock">
         <svg id="ec-mark" viewBox="0 0 32 32" aria-hidden="true">
@@ -35,7 +35,7 @@
     tl.fromTo("#ec-ring", { attr: { "stroke-dashoffset": 88 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "power2.inOut" }, 0.7);
     tl.fromTo("#ec-leaf", { scale: 0, transformOrigin: "9.5px 21.5px" }, { scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 1.1);
     tl.fromTo("#ec-words", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.out" }, 1.5);
-    tl.fromTo("#ec-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 2.4);
+    tl.fromTo("#ec-url", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 3.0);
     window.__timelines["endcard"] = tl;
   </script>
 </template>
