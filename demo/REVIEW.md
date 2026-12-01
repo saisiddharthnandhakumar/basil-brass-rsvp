@@ -1,4 +1,4 @@
-# Review: Basil & Brass demo (84 s, 1920x1080, 30 fps)
+# Review: Basil & Brass demo (94 s, 1920x1080, 30 fps, narrated)
 
 **Creative calls**
 - Built storyline A, "One dinner, start to finish": one real event (EV-01, run live on production on 1 Dec 2026), followed from upload to the Final headcount email.
@@ -13,7 +13,7 @@
 **Measured**
 - `hyperframes check` passes: 0 errors.
 - Warnings kept on purpose:
-  - `film_silent`: the voiceover comes from the student.
+  - (no sound warning any more: the Gemini voiceover is on track 1)
   - `text_below_floor`: small UI text inside the real screen captures and on the upload overlay. The key lines are at or above 28 px.
   - `data-hold` on four scenes, where the stillness is deliberate narration time.
 - Looked at the review beat sheet and the seam strips. Fixed the long dark dip at upload→checked and the blank frame at replies→seats.
