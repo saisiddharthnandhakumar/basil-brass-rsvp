@@ -50,7 +50,13 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3 { text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+a, button, summary, label, input { touch-action: manipulation; }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 50; padding: 8px 12px; border-radius: var(--radius-control); background: var(--primary); color: var(--primary-ink); }
+.skip:focus { top: 12px; }
+main:focus { outline: none; }
 body { margin: 0; background: var(--ground); color: var(--text); font: var(--fs-body)/20px var(--font); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -184,6 +190,7 @@ tbody tr:hover { background: var(--ground); }
 .seat.taken { background: var(--accent); box-shadow: none; }
 .seat.taken.vip { background: var(--accent-ink); }
 .seat.taken.plus { background: var(--accent-track); box-shadow: inset 0 0 0 1px #b9d6be; }
+.seats.roomy { grid-template-columns: repeat(auto-fill, minmax(26px, 26px)); gap: 6px; }
 .seats.dense { grid-template-columns: repeat(auto-fill, minmax(8px, 1fr)); gap: 2px; }
 .seat-key { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; color: var(--muted); font-size: 12px; }
 .seat-key span { display: inline-flex; align-items: center; gap: 6px; }
@@ -245,7 +252,7 @@ tbody tr:hover { background: var(--ground); }
   .mobilebar details > summary { list-style: none; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; }
   .mobilebar details > summary::-webkit-details-marker { display: none; }
   .mobilebar details[open] .sheet { display: flex; }
-  .sheet { display: none; position: fixed; inset: 52px 0 0 0; z-index: 20; flex-direction: column; padding: 16px; background: var(--ground); overflow: auto; }
+  .sheet { display: none; overscroll-behavior: contain; position: fixed; inset: 52px 0 0 0; z-index: 20; flex-direction: column; padding: 16px; background: var(--ground); overflow: auto; }
   .sheet .nav-item { min-height: 44px; }
   .canvas { padding: 20px 16px 48px; }
 }
@@ -272,3 +279,6 @@ tbody tr:hover { background: var(--ground); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
 }
+
+.upload-form { display: flex; flex-direction: column; flex: 1; }
+.upload-form .drop { flex: 1; }

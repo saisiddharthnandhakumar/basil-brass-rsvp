@@ -196,6 +196,24 @@ export async function getMessage(id: string): Promise<InboxMessage> {
   };
 }
 
+/** Headers only (no body), so unrelated mail in the mailbox is never read. */
+export async function getMessageMeta(id: string): Promise<Omit<InboxMessage, "text" | "html">> {
+  const names = ["From", "Subject", "Auto-Submitted", "Precedence", "X-Autoreply", "X-Autorespond"];
+  const qs = names.map((n) => `metadataHeaders=${encodeURIComponent(n)}`).join("&");
+  const raw = await gmail<GmailMessageRaw>(`/messages/${id}?format=metadata&${qs}`);
+  const headers: Record<string, string> = {};
+  for (const h of raw.payload?.headers ?? []) headers[h.name.toLowerCase()] = h.value;
+  return {
+    id: raw.id,
+    threadId: raw.threadId,
+    internalDate: Number(raw.internalDate),
+    labelIds: raw.labelIds ?? [],
+    headers,
+    from: parseAddress(headers["from"] ?? ""),
+    subject: headers["subject"] ?? "",
+  };
+}
+
 export async function getMessageIdHeader(id: string): Promise<string | null> {
   const raw = await gmail<GmailMessageRaw>(`/messages/${id}?format=metadata&metadataHeaders=Message-ID`);
   const h = raw.payload?.headers?.find((x) => x.name.toLowerCase() === "message-id");

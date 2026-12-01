@@ -49,7 +49,7 @@ export default async function Home() {
       </div>
 
       <div className="grid">
-        <section className="panel span-7" aria-labelledby="upload-h">
+        <section className="panel span-7 stretch" aria-labelledby="upload-h">
           <div className="panel-head">
             <h2 id="upload-h" className="panel-title">
               Upload the roster

@@ -34,6 +34,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en-IN" className={dmSans.variable}>
       <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <div className="app">
           <aside className="sidebar">
             <Brand />
@@ -53,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </div>
               </details>
             </header>
-            <main className="canvas">
+            <main id="main" className="canvas" tabIndex={-1}>
               <div className="canvas-inner">{children}</div>
             </main>
           </div>

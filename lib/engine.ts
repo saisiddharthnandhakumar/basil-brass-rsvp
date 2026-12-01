@@ -15,7 +15,7 @@ import {
   reminderEmail,
   waitlistEmail,
 } from "./emails";
-import { getMessage, getMessageIdHeader, GmailError, listMessageIds, sendMail, senderAddress, type InboxMessage } from "./gmail";
+import { getMessage, getMessageIdHeader, getMessageMeta, GmailError, listMessageIds, sendMail, senderAddress, type InboxMessage } from "./gmail";
 
 const { runs, guests, messages } = schema;
 
@@ -157,33 +157,42 @@ export function reminderDueAt(run: Pick<Run, "startedAt" | "reminderGapMinutes">
 async function sendDueReminders(run: Run) {
   if (run.status !== "active") return;
   const now = Date.now();
+  // The latest reminder slot that is due and still before the close (0 if none yet).
+  let dueSlot = 0;
   for (let n = 1; n <= MAX_REMINDERS; n++) {
     const due = reminderDueAt(run, n);
-    if (due > now || due >= run.closesAt.getTime()) continue;
-    const targets = await db()
-      .select()
-      .from(guests)
-      .where(
-        and(
-          eq(guests.runId, run.id),
-          eq(guests.rsvpState, "pending"),
-          eq(guests.remindersSent, n - 1),
-          eq(guests.optedOut, false),
-          eq(guests.bounced, false),
-          sql`${guests.threadId} is not null`,
-        ),
-      )
-      .orderBy(asc(guests.rowOrder));
-    for (const g of targets) {
-      const claimed = await db()
-        .update(guests)
-        .set({ remindersSent: n })
-        .where(and(eq(guests.id, g.id), eq(guests.remindersSent, n - 1), eq(guests.rsvpState, "pending")))
-        .returning({ id: guests.id });
-      if (!claimed.length) continue;
-      await sendToGuest(run, g, "reminder", reminderEmail(eventInfo(run), g.name, n));
-      await new Promise((r) => setTimeout(r, 120));
-    }
+    if (due <= now && due < run.closesAt.getTime()) dueSlot = n;
+  }
+  if (!dueSlot) return;
+
+  const targets = await db()
+    .select()
+    .from(guests)
+    .where(
+      and(
+        eq(guests.runId, run.id),
+        eq(guests.rsvpState, "pending"),
+        lt(guests.remindersSent, dueSlot),
+        eq(guests.optedOut, false),
+        eq(guests.bounced, false),
+        sql`${guests.threadId} is not null`,
+        // Anyone who has replied at all is not chased, even if that reply is still being read.
+        sql`not exists (select 1 from ${messages} m where m.guest_row_id = ${guests.id} and m.direction = 'in' and m.kind = 'reply')`,
+      ),
+    )
+    .orderBy(asc(guests.rowOrder));
+
+  for (const g of targets) {
+    // One reminder per guest per tick. If the engine fell behind and two slots are due, the
+    // earlier one is skipped rather than sending two emails back to back.
+    const claimed = await db()
+      .update(guests)
+      .set({ remindersSent: dueSlot })
+      .where(and(eq(guests.id, g.id), eq(guests.remindersSent, g.remindersSent), eq(guests.rsvpState, "pending")))
+      .returning({ id: guests.id });
+    if (!claimed.length) continue;
+    await sendToGuest(run, g, "reminder", reminderEmail(eventInfo(run), g.name, dueSlot));
+    await new Promise((r) => setTimeout(r, 120));
   }
 }
 
@@ -224,9 +233,30 @@ export async function pollInbox(): Promise<{ fetched: number; processed: number 
   const fresh = ids.filter((i) => !knownSet.has(i.id));
   if (!fresh.length) return { fetched: ids.length, processed: 0 };
 
+  // Privacy: the mailbox may be a personal one. Open a message's body only when it belongs to a guest
+  // thread, comes from a guest address, or is a bounce. Everything else is skipped by id alone.
+  const liveGuests = await db()
+    .select({ threadId: guests.threadId, email: guests.email })
+    .from(guests)
+    .innerJoin(runs, eq(guests.runId, runs.id))
+    .where(inArray(runs.status, ["active", "closing"]));
+  const guestThreads = new Set(liveGuests.map((g) => g.threadId).filter(Boolean) as string[]);
+  const guestEmails = new Set(liveGuests.map((g) => g.email));
+
   const full: InboxMessage[] = [];
-  for (const { id } of fresh) {
+  for (const { id, threadId } of fresh) {
     try {
+      if (!guestThreads.has(threadId)) {
+        const meta = await getMessageMeta(id);
+        const relevant = guestEmails.has(meta.from) || isBounce({ ...meta, text: "", html: "" });
+        if (!relevant) {
+          await db()
+            .insert(messages)
+            .values({ direction: "in", kind: "ignored", gmailMessageId: id, at: new Date(meta.internalDate) })
+            .onConflictDoNothing();
+          continue;
+        }
+      }
       full.push(await getMessage(id));
     } catch (err) {
       console.warn("[inbox] could not fetch", id, err);
@@ -296,10 +326,11 @@ async function handleInbound(m: InboxMessage): Promise<boolean> {
         kind,
         gmailMessageId: m.id,
         threadId: m.threadId,
-        fromAddr: m.from,
+        // Unmatched mail keeps no sender, subject or body.
+        fromAddr: match ? m.from : null,
         toAddr: sender || null,
-        subject: m.subject,
-        body: extra.body ?? cleanReplyText(textRaw).slice(0, 4000),
+        subject: match ? m.subject : null,
+        body: match ? (extra.body ?? cleanReplyText(textRaw).slice(0, 4000)) : null,
         parsed: extra.parsed ?? null,
         at: new Date(m.internalDate),
       })
@@ -308,9 +339,10 @@ async function handleInbound(m: InboxMessage): Promise<boolean> {
     return rows[0]?.id ?? null;
   };
 
-  // Our own sent copies can show up if a guest address is our own mailbox; ignore them.
-  if (sender && m.from === sender && m.labelIds.includes("SENT")) {
-    await record("ignored", null);
+  // Our own outgoing emails can land in the inbox when a guest or the host shares this mailbox.
+  // They never start with "Re:", while a guest's reply does, so a reply typed from this same account still counts.
+  if (sender && m.from === sender && !/^\s*re\s*:/i.test(m.subject)) {
+    await record("ignored", null, { body: "" });
     return false;
   }
 
@@ -323,7 +355,7 @@ async function handleInbound(m: InboxMessage): Promise<boolean> {
 
   const match = await matchGuest(m);
   if (!match) {
-    await record("ignored", null);
+    await record("ignored", null, { body: "" });
     return false;
   }
   if (isAutoReply(m)) {
@@ -338,6 +370,15 @@ async function handleInbound(m: InboxMessage): Promise<boolean> {
   // Claim the message before doing any work, so concurrent pollers never process it twice.
   const msgRowId = await record("reply", match);
   if (!msgRowId) return false;
+  try {
+    return await processReply(m, match, msgRowId, textRaw);
+  } catch (err) {
+    await db().delete(messages).where(eq(messages.id, msgRowId)); // unclaim: retried next tick
+    throw err;
+  }
+}
+
+async function processReply(m: InboxMessage, match: { run: Run; guest: Guest }, msgRowId: string, textRaw: string): Promise<boolean> {
 
   const { run } = match;
   // Re-read the guest after claiming (state may have changed).

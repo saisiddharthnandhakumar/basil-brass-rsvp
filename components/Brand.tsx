@@ -16,7 +16,7 @@ export function Brand() {
     <Link href="/" className="brand" aria-label="Basil & Brass RSVP desk, home">
       <BrandMark />
       <span>
-        <span className="brand-name" style={{ display: "block" }}>
+        <span className="brand-name" translate="no" style={{ display: "block" }}>
           Basil &amp; Brass
         </span>
         <span className="brand-scope">RSVP desk · Pune</span>

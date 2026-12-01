@@ -38,9 +38,13 @@ Rules:
 - optOut is true only if they ask not to be emailed or contacted again.
 - Replies may be in English, Hindi, Marathi or a mix. Understand them all.`;
 
-function model() {
+/** Tried in order: the lite model (about 1 s), then the main model with light thinking (about 3 s). */
+function attempts() {
   const google = createGoogle({ apiKey: process.env.GOOGLE_GENERATIVE_AI_API_KEY });
-  return google(process.env.GEMINI_MODEL || "gemini-flash-latest");
+  return [
+    { model: google(process.env.GEMINI_MODEL || "gemini-flash-lite-latest"), timeout: 12_000, providerOptions: { google: {} } },
+    { model: google("gemini-flash-latest"), timeout: 20_000, providerOptions: { google: { thinkingConfig: { thinkingLevel: "low" } } } },
+  ];
 }
 
 export type ClassifyContext = {
@@ -69,20 +73,21 @@ ${history}Latest reply:
 ${cleaned.slice(0, 4000)}
 </latest_reply>`;
 
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (const [i, a] of attempts().entries()) {
     try {
       const { output } = await generateText({
-        model: model(),
+        model: a.model,
+        providerOptions: a.providerOptions,
         system: SYSTEM_PROMPT,
         prompt,
         temperature: 0,
-        maxRetries: 1,
-        abortSignal: AbortSignal.timeout(25_000),
+        maxRetries: 0,
+        abortSignal: AbortSignal.timeout(a.timeout),
         output: Output.object({ schema: ReplySchema }),
       });
       return { ...output, source: "llm" };
     } catch (err) {
-      console.warn("[classify] LLM attempt failed", attempt + 1, err instanceof Error ? err.message : err);
+      console.warn("[classify] LLM attempt failed", i + 1, err instanceof Error ? err.message : err);
     }
   }
   return fallbackClassify(cleaned, ctx);

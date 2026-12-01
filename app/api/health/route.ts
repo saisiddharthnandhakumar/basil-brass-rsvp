@@ -28,7 +28,7 @@ export async function GET() {
   }
 
   checks.ai = process.env.GOOGLE_GENERATIVE_AI_API_KEY
-    ? { ok: true, detail: process.env.GEMINI_MODEL || "gemini-flash-latest" }
+    ? { ok: true, detail: process.env.GEMINI_MODEL || "gemini-flash-lite-latest" }
     : { ok: false, detail: "GOOGLE_GENERATIVE_AI_API_KEY not set; keyword fallback will be used" };
 
   const ok = checks.database.ok && checks.gmail.ok;

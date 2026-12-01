@@ -53,7 +53,7 @@ export function UploadPanel() {
   const sending = result.kind === "sending";
 
   return (
-    <form action="/api/runs" method="post" encType="multipart/form-data" onSubmit={submit} noValidate>
+    <form className="upload-form" action="/api/runs" method="post" encType="multipart/form-data" onSubmit={submit} noValidate>
       <label
         className={`drop${over ? " over" : ""}`}
         onDragOver={(e) => {

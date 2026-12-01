@@ -210,10 +210,10 @@ export function RunDashboard({ initial }: { initial: View }) {
       }`;
 
   const dietLine = plan.allocation.dietary.length
-    ? plan.allocation.dietary.map((d) => (
+    ? plan.allocation.dietary.map((d, i) => (
         <span key={d.label} style={{ whiteSpace: "nowrap" }}>
+          {i > 0 ? " · " : ""}
           <b>{d.label}</b> {d.count}
-          {"  ·  "}
         </span>
       ))
     : null;
@@ -257,7 +257,8 @@ export function RunDashboard({ initial }: { initial: View }) {
   const firstNext = steps.findIndex((s) => s.state === "next");
 
   const sortedGuests = view.guests;
-  const feed = view.activity.slice(0, 14);
+  const [showAll, setShowAll] = useState(false);
+  const feed = showAll ? view.activity : view.activity.slice(0, 6);
 
   return (
     <>
@@ -341,12 +342,12 @@ export function RunDashboard({ initial }: { initial: View }) {
           )}
           <div className="seat-facts">
             <div>
-              <p className="fact-label">Coming</p>
+              <p className="fact-label">Said yes</p>
               <p className="fact-value">{view.counts.attending}</p>
-              <p className="fact-sub">guests replied yes</p>
+              <p className="fact-sub">{closed ? `${waitlistedFinal.length} of them waitlisted` : "guests, before seating"}</p>
             </div>
             <div>
-              <p className="fact-label">Awaiting reply</p>
+              <p className="fact-label">{closed ? "Never replied" : "Awaiting reply"}</p>
               <p className="fact-value">{pending.length}</p>
               <p className="fact-sub">{pendingVip.length ? `${plural(pendingVip.length, "VIP")} among them` : "no VIPs among them"}</p>
             </div>
@@ -465,16 +466,23 @@ export function RunDashboard({ initial }: { initial: View }) {
             <h2 id="activity-h" className="panel-title">
               Email activity
             </h2>
-            <span className="panel-meta num">{view.activity.length ? `Latest ${feed.length} of ${view.activity.length}` : ""}</span>
+            <span className="panel-meta num">{view.activity.length ? `${view.activity.length} emails, newest first` : ""}</span>
           </div>
           {feed.length === 0 ? (
             <p className="empty">No emails yet. Invites go out within a minute of the upload.</p>
           ) : (
-            <ol className="feed">
-              {feed.map((a) => (
-                <FeedRow key={a.id} a={a} />
-              ))}
-            </ol>
+            <>
+              <ol className="feed">
+                {feed.map((a) => (
+                  <FeedRow key={a.id} a={a} />
+                ))}
+              </ol>
+              {view.activity.length > 6 && (
+                <button type="button" className="btn-text btn" style={{ marginTop: 12 }} onClick={() => setShowAll((v) => !v)}>
+                  {showAll ? "Show fewer" : `Show all ${view.activity.length}`}
+                </button>
+              )}
+            </>
           )}
         </section>
 
@@ -508,7 +516,7 @@ function SeatGrid({ capacity, parties }: { capacity: number; parties: { guestId:
   const shown = Math.min(capacity, 600);
   while (cells.length < shown) cells.push({ cls: "seat", title: "Free seat" });
   return (
-    <div className={`seats${capacity > 160 ? " dense" : ""}`} role="img" aria-label={`${cells.filter((c) => c.cls !== "seat").length} of ${capacity} seats taken`}>
+    <div className={`seats${capacity > 160 ? " dense" : capacity <= 40 ? " roomy" : ""}`} role="img" aria-label={`${cells.filter((c) => c.cls !== "seat").length} of ${capacity} seats taken`}>
       {cells.slice(0, shown).map((c, i) => (
         <span key={i} className={c.cls} title={c.title} />
       ))}
