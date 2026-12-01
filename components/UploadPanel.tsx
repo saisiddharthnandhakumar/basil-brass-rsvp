@@ -55,7 +55,7 @@ export function UploadPanel() {
   return (
     <form className="upload-form" action="/api/runs" method="post" encType="multipart/form-data" onSubmit={submit} noValidate>
       <label
-        className={`drop${over ? " over" : ""}`}
+        className={`drop${over ? " over" : ""}${file ? " ready" : ""}`}
         onDragOver={(e) => {
           e.preventDefault();
           setOver(true);
@@ -76,16 +76,17 @@ export function UploadPanel() {
           onChange={(e) => choose(e.target.files?.[0])}
         />
         <span>
-          <svg className="drop-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-            <path d="M11 5h13l8 8v22H11z" strokeLinejoin="round" />
-            <path d="M24 5v8h8" strokeLinejoin="round" />
-            <path d="M15.5 20h11M15.5 25h11M15.5 30h7M21 17v16" strokeLinecap="round" />
+          {/* a place card: the guest list as the thing it becomes */}
+          <svg className="drop-art" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M8 22 32 10l24 12v30H8z" fill="#f4f1ec" />
+            <path d="M8 22 32 10l24 12" stroke="#1f1d1a" strokeWidth="2" strokeLinejoin="round" />
+            <rect x="8" y="22" width="48" height="30" rx="3" stroke="#1f1d1a" strokeWidth="2" />
+            <path d="M18 32h28M18 39h20" stroke="#1f1d1a" strokeWidth="2" strokeLinecap="round" />
+            <circle cx="46" cy="44" r="5" fill={file ? "#2d5e3e" : "#a07a2c"} />
           </svg>
-          <span className="drop-title" style={{ display: "block" }}>
-            {file ? "Ready to send" : "Drop the guest list here"}
-          </span>
-          <span id="drop-help" className="drop-sub" style={{ display: "block" }}>
-            {file ? "Check it is the right event, then start the run." : "or click to choose an .xlsx file with a Guests sheet and an Event sheet"}
+          <span className="drop-title">{file ? "Ready to send" : "Drop the guest list here"}</span>
+          <span id="drop-help" className="drop-sub">
+            {file ? "Check it is the right event, then start the run." : "or click to choose the event’s .xlsx file"}
           </span>
           {file && (
             <span className="file-chip">
@@ -97,9 +98,7 @@ export function UploadPanel() {
       </label>
 
       <div className="upload-actions">
-        <p className="upload-note">
-          The file is checked first. If anything is wrong, the host is told what to fix and no guest is emailed.
-        </p>
+        <p className="upload-note">Checked before anything is sent. If the file has a problem, no guest is emailed and the host is told what to fix.</p>
         <button type="submit" className="btn btn-primary btn-lg" disabled={sending}>
           {sending ? "Checking and sending…" : file ? "Start RSVP run" : "Choose a file"}
         </button>
@@ -109,7 +108,7 @@ export function UploadPanel() {
         {result.kind === "rejected" && (
           <div className="notice notice-neg" role="alert">
             <p className="notice-title">Upload rejected. No emails went to guests.</p>
-            <p>{result.hostNotified ? "The host has been emailed this list of fixes." : "Fix these and upload again:"}</p>
+            <p>{result.hostNotified ? "The host has been emailed this list of fixes." : "Fix these in the file and upload it again:"}</p>
             <ol>
               {result.errors.map((e, i) => (
                 <li key={i}>{e.message}</li>

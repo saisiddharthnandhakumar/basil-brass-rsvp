@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party agent skills and the HyperFrames video project are not app code.
+    ".claude/**",
+    "demo/**",
+    ".taste-skill/**",
   ]),
 ]);
 

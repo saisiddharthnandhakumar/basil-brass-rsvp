@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function Error({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <>
@@ -9,9 +11,9 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
         <button className="btn btn-primary" onClick={reset}>
           Try again
         </button>
-        <a className="btn" href="/">
+        <Link className="btn" href="/">
           Back to upload
-        </a>
+        </Link>
       </p>
     </>
   );

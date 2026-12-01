@@ -5,10 +5,14 @@ export const metadata: Metadata = { title: "Privacy · Basil & Brass RSVP desk" 
 export default function Privacy() {
   return (
     <>
-      <h1 className="title">Privacy</h1>
-      <p className="lede">How the Basil &amp; Brass RSVP desk handles the guest lists and emails it works with.</p>
+      <div className="head">
+        <div>
+          <h1 className="title">Privacy</h1>
+          <p className="lede">How the Basil &amp; Brass RSVP desk handles the guest lists and emails it works with.</p>
+        </div>
+      </div>
       <div className="grid">
-        <section className="panel span-8" aria-labelledby="p-what">
+        <section className="panel s8" aria-labelledby="p-what">
           <h2 id="p-what" className="panel-title">
             What it stores
           </h2>
