@@ -1,0 +1,77 @@
+<template>
+  <style>
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-ext.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0100-02FF, U+20A0-20C4; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin.woff2") format("woff2"); font-weight: 400; }
+
+#root { position: absolute; inset: 0; background: #ffffff; font-family: "Instrument Sans", sans-serif; color: #1f1d1a; overflow: hidden; }
+.field { position: absolute; inset: 0; background: #f2f1ef; }
+.muted { color: #5f5a52; }
+.w { display: inline-block; }
+.tagline { position: absolute; left: 96px; top: 64px; font-size: 30px; color: #5f5a52; }
+.tagline b { color: #1f1d1a; font-weight: 600; }
+.cap { position: absolute; left: 96px; bottom: 64px; padding: 20px 30px; border-radius: 999px; background: #1f1d1a; color: #ffffff; font-size: 38px; font-weight: 500; letter-spacing: -0.01em; }
+/* the mail window: neutral, not any provider's UI */
+.mw { position: absolute; background: #ffffff; border-radius: 24px; box-shadow: 0 30px 80px rgba(31, 29, 26, 0.12), 0 0 0 1px #e6e4e0; overflow: hidden; }
+.mw-bar { height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid #ecebe8; font-size: 26px; font-weight: 600; }
+.mw-bar .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 600; }
+.mw-bar .who { margin-left: auto; color: #5f5a52; font-weight: 400; font-size: 22px; }
+.mw-cols { display: grid; grid-template-columns: 440px 1fr; height: calc(100% - 76px); }
+.mw-list { border-right: 1px solid #ecebe8; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.row { position: relative; padding: 16px 18px 16px 40px; border-radius: 16px; }
+.row.sel { background: #f2f1ef; }
+.row .dot { position: absolute; left: 16px; top: 26px; width: 11px; height: 11px; border-radius: 50%; background: #a07a2c; }
+.row .from { display: flex; justify-content: space-between; gap: 10px; font-size: 22px; font-weight: 600; }
+.row .from .t { font-weight: 400; color: #5f5a52; font-size: 19px; }
+.row .subj { margin-top: 2px; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .snip { margin-top: 2px; font-size: 18px; color: #5f5a52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.read .from, .row.read .subj { font-weight: 400; }
+.mw-read { padding: 30px 40px; overflow: hidden; }
+.m-subj { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.m-meta { margin-top: 8px; font-size: 21px; color: #5f5a52; }
+.m-body { margin-top: 22px; font-size: 24px; line-height: 1.5; white-space: pre-wrap; }
+.m-body .hl { background: #efe5cf; border-radius: 6px; padding: 0 4px; }
+.composer { margin-top: 26px; border-radius: 18px; box-shadow: inset 0 0 0 2px #1f1d1a; padding: 18px 22px 74px; position: relative; }
+.composer .to { font-size: 19px; color: #5f5a52; }
+.composer .txt { margin-top: 8px; font-size: 30px; line-height: 1.35; min-height: 41px; }
+.composer .txt span { display: none; }
+.caret { display: inline-block; width: 2.5px; height: 32px; background: #1f1d1a; vertical-align: -6px; margin-left: 1px; }
+.send { position: absolute; right: 18px; bottom: 16px; height: 46px; padding: 0 24px; border-radius: 999px; background: #1f1d1a; color: #fff; font-size: 21px; font-weight: 500; display: flex; align-items: center; }
+.sent-tag { position: absolute; right: 18px; bottom: 22px; font-size: 21px; color: #2d5e3e; font-weight: 600; }
+/* the desk: real captures of the live dashboard (1600 css px wide, shown at x1.2) */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+.cam img { position: absolute; left: 0; top: 0; width: 1920px; }
+.ring { position: absolute; border-radius: 26px; box-shadow: 0 0 0 4px #a07a2c; }
+</style>
+  <div id="root" data-composition-id="hook" data-width="1920" data-height="1080">
+
+    <div class="clip" id="hk" data-start="0" data-duration="11.88" style="position:absolute;inset:0;background:#1f1d1a">
+      <div style="position:absolute;left:150px;top:230px;width:1600px">
+        <h1 id="hk-1" style="margin:0;font-family:'Instrument Serif';font-weight:400;font-size:150px;line-height:1;color:#f2f1ef;letter-spacing:-0.01em"><span class="w">One</span> <span class="w">event</span> <span class="w">in</span> <span class="w">three</span><br /><span class="w">gets</span> <span class="w">the</span> <span class="w">wrong</span> <span class="w">headcount</span></h1>
+        <p id="hk-2" style="margin:56px 0 0;font-size:50px;line-height:1.2;color:#cfc9bf"><span class="w">The</span> <span class="w">caterer</span> <span class="w">over-orders,</span> <span class="w">and</span> <span class="w" style="color:#e2c07a;font-weight:600">₹40,000–60,000</span> <span class="w">is</span> <span class="w">lost.</span></p>
+      </div>
+      <p id="hk-3" style="position:absolute;left:150px;top:760px;margin:0;font-size:44px;color:#f2f1ef"><span class="w">Here’s</span> <span class="w">how</span> <span class="w">the</span> <span class="w">Basil</span> <span class="w">&amp;</span> <span class="w">Brass</span> <span class="w">RSVP</span> <span class="w">desk</span> <span class="w">fixes</span> <span class="w">it.</span></p>
+      <div id="hk-rule" style="position:absolute;left:150px;top:200px;width:120px;height:4px;background:#a07a2c"></div>
+    </div>
+  </div>
+  <script>
+    
+function typeInto(tl, sel, text, start, cps) {
+  const el = document.querySelector(sel);
+  const caret = el.querySelector('.caret');
+  const chars = Array.from(text);
+  chars.forEach((c) => { const s = document.createElement('span'); s.textContent = c; el.insertBefore(s, caret); });
+  const spans = el.querySelectorAll('span:not(.caret)');
+  spans.forEach((s, i) => tl.set(s, { display: 'inline' }, start + i / cps));
+  return start + chars.length / cps;
+}
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(Array.from(document.querySelectorAll("#hk-1 .w")).slice(4), { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.1 }, 1.4);
+    tl.fromTo("#hk-2 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.08 }, 3.6);
+    tl.fromTo("#hk-3 .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.07 }, 7.3);
+    tl.fromTo("#hk-rule", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.7, ease: "expo.out" }, 0.2);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

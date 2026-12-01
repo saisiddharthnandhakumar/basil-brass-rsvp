@@ -1,0 +1,96 @@
+<template>
+  <style>
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-ext.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0100-02FF, U+20A0-20C4; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin.woff2") format("woff2"); font-weight: 400; }
+
+#root { position: absolute; inset: 0; background: #ffffff; font-family: "Instrument Sans", sans-serif; color: #1f1d1a; overflow: hidden; }
+.field { position: absolute; inset: 0; background: #f2f1ef; }
+.muted { color: #5f5a52; }
+.w { display: inline-block; }
+.tagline { position: absolute; left: 96px; top: 64px; font-size: 30px; color: #5f5a52; }
+.tagline b { color: #1f1d1a; font-weight: 600; }
+.cap { position: absolute; left: 96px; bottom: 64px; padding: 20px 30px; border-radius: 999px; background: #1f1d1a; color: #ffffff; font-size: 38px; font-weight: 500; letter-spacing: -0.01em; }
+/* the mail window: neutral, not any provider's UI */
+.mw { position: absolute; background: #ffffff; border-radius: 24px; box-shadow: 0 30px 80px rgba(31, 29, 26, 0.12), 0 0 0 1px #e6e4e0; overflow: hidden; }
+.mw-bar { height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid #ecebe8; font-size: 26px; font-weight: 600; }
+.mw-bar .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 600; }
+.mw-bar .who { margin-left: auto; color: #5f5a52; font-weight: 400; font-size: 22px; }
+.mw-cols { display: grid; grid-template-columns: 440px 1fr; height: calc(100% - 76px); }
+.mw-list { border-right: 1px solid #ecebe8; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.row { position: relative; padding: 16px 18px 16px 40px; border-radius: 16px; }
+.row.sel { background: #f2f1ef; }
+.row .dot { position: absolute; left: 16px; top: 26px; width: 11px; height: 11px; border-radius: 50%; background: #a07a2c; }
+.row .from { display: flex; justify-content: space-between; gap: 10px; font-size: 22px; font-weight: 600; }
+.row .from .t { font-weight: 400; color: #5f5a52; font-size: 19px; }
+.row .subj { margin-top: 2px; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .snip { margin-top: 2px; font-size: 18px; color: #5f5a52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.read .from, .row.read .subj { font-weight: 400; }
+.mw-read { padding: 30px 40px; overflow: hidden; }
+.m-subj { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.m-meta { margin-top: 8px; font-size: 21px; color: #5f5a52; }
+.m-body { margin-top: 22px; font-size: 24px; line-height: 1.5; white-space: pre-wrap; }
+.m-body .hl { background: #efe5cf; border-radius: 6px; padding: 0 4px; }
+.composer { margin-top: 26px; border-radius: 18px; box-shadow: inset 0 0 0 2px #1f1d1a; padding: 18px 22px 74px; position: relative; }
+.composer .to { font-size: 19px; color: #5f5a52; }
+.composer .txt { margin-top: 8px; font-size: 30px; line-height: 1.35; min-height: 41px; }
+.composer .txt span { display: none; }
+.caret { display: inline-block; width: 2.5px; height: 32px; background: #1f1d1a; vertical-align: -6px; margin-left: 1px; }
+.send { position: absolute; right: 18px; bottom: 16px; height: 46px; padding: 0 24px; border-radius: 999px; background: #1f1d1a; color: #fff; font-size: 21px; font-weight: 500; display: flex; align-items: center; }
+.sent-tag { position: absolute; right: 18px; bottom: 22px; font-size: 21px; color: #2d5e3e; font-weight: 600; }
+/* the desk: real captures of the live dashboard (1600 css px wide, shown at x1.2) */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+.cam img { position: absolute; left: 0; top: 0; width: 1920px; }
+.ring { position: absolute; border-radius: 26px; box-shadow: 0 0 0 4px #a07a2c; }
+#ar-clm .m-body { font-size: 21px; } #ar-clm .m-subj { font-size: 26px; } .composer { padding-bottom: 66px; }</style>
+  <div id="root" data-composition-id="arjun" data-width="1920" data-height="1080">
+
+    <div class="mw" data-hold id="ar-mw" style="left:160px;top:110px;width:1600px;height:860px">
+      <div class="mw-bar"><span class="av" style="background:#dff1ea">A</span>Arjun’s inbox<span class="who">Inbox</span></div>
+      <div class="mw-cols">
+        <div class="mw-list"><div class="row " id="ar-r2"><span class="dot"></span><div class="from"><span>Basil &amp; Brass Events</span><span class="t">11:44 pm</span></div><div class="subj">[EV-02] RSVP: Client Appreciation Dinner</div><div class="snip">Hi Arjun, Thanks for your reply.</div></div>
+<div class="row sel read" id="ar-r1"><span class="dot"></span><div class="from"><span>Basil &amp; Brass Events</span><span class="t">11:43 pm</span></div><div class="subj">[EV-02] RSVP: Client Appreciation Dinner</div><div class="snip">Hi Arjun, You&#x27;re invited to Client Appreciation Dinner</div></div></div>
+        <div class="mw-read" id="ar-read"><div class="composer" id="ar-c1"><p class="to">Reply to Basil &amp; Brass Events</p><p class="txt" id="ar-c1-txt"><span class="caret"></span></p><span class="send" id="ar-c1-send">Send</span><span class="sent-tag" id="ar-c1-sent">Sent</span></div><div id="ar-cl" style="margin-top:22px"><div id="ar-clm"><p class="m-subj">[EV-02] RSVP: Client Appreciation Dinner</p><p class="m-meta">Basil &amp; Brass Events to Arjun · 11:44 pm</p><div class="m-body">Hi Arjun,
+
+Thanks for your reply. We weren&#x27;t quite sure whether you&#x27;ll be able to make it. Could you reply with a clear yes or no, and tell us how many people you&#x27;re bringing, if anyone?
+
+We only need a one-line answer. If we still can&#x27;t tell by 1 Dec, 11:49 pm IST, we&#x27;ll have to count you as not attending so the caterer gets an accurate number.</div></div></div><div class="composer" id="ar-c2"><p class="to">Reply to Basil &amp; Brass Events</p><p class="txt" id="ar-c2-txt"><span class="caret"></span></p><span class="send" id="ar-c2-send">Send</span><span class="sent-tag" id="ar-c2-sent">Sent</span></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    
+function typeInto(tl, sel, text, start, cps) {
+  const el = document.querySelector(sel);
+  const caret = el.querySelector('.caret');
+  const chars = Array.from(text);
+  chars.forEach((c) => { const s = document.createElement('span'); s.textContent = c; el.insertBefore(s, caret); });
+  const spans = el.querySelectorAll('span:not(.caret)');
+  spans.forEach((s, i) => tl.set(s, { display: 'inline' }, start + i / cps));
+  return start + chars.length / cps;
+}
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#ar-mw", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0);
+    gsap.set(["#ar-c1-sent", "#ar-c2-sent", "#ar-r2", "#ar-cl", "#ar-c2"], { opacity: 0 });
+    let a = typeInto(tl, "#ar-c1-txt", "Maybe, let me check my calendar.", 0.6, 22);
+    tl.to("#ar-c1-send", { scale: 0.94, duration: 0.08 }, a + 0.2);
+    tl.to("#ar-c1-send", { scale: 1, duration: 0.12 }, a + 0.2+0.08);
+    tl.set("#ar-c1-send", { opacity: 0 }, a + 0.2+0.25);
+    tl.fromTo("#ar-c1-sent", { opacity: 0 }, { opacity: 1, duration: 0.2 }, a + 0.2+0.25);
+    tl.to("#ar-c1", { opacity: 0, duration: 0.3 }, a + 1.0);
+    tl.set("#ar-c1", { display: "none" }, a + 1.3);
+    tl.fromTo("#ar-r2", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, a + 1.3);
+    tl.set("#ar-r2", { attr: { class: "row sel" } }, "a + 2.0");
+    tl.set("#ar-r1", { attr: { class: "row read" } }, "a + 2.0");
+    tl.fromTo("#ar-cl", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, a + 2.0);
+    tl.fromTo("#ar-c2", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, a + 3.6);
+    let c = typeInto(tl, "#ar-c2-txt", "Yes, I'll be there. Just me.", a + 3.9, 22);
+    tl.to("#ar-c2-send", { scale: 0.94, duration: 0.08 }, c + 0.3);
+    tl.to("#ar-c2-send", { scale: 1, duration: 0.12 }, c + 0.3+0.08);
+    tl.set("#ar-c2-send", { opacity: 0 }, c + 0.3+0.25);
+    tl.fromTo("#ar-c2-sent", { opacity: 0 }, { opacity: 1, duration: 0.2 }, c + 0.3+0.25);
+    window.__timelines["arjun"] = tl;
+  </script>
+</template>

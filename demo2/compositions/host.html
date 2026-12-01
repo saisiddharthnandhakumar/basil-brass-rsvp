@@ -1,0 +1,98 @@
+<template>
+  <style>
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans-latin-ext.woff2") format("woff2"); font-weight: 400 700; unicode-range: U+0100-02FF, U+20A0-20C4; }
+@font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin.woff2") format("woff2"); font-weight: 400; }
+
+#root { position: absolute; inset: 0; background: #ffffff; font-family: "Instrument Sans", sans-serif; color: #1f1d1a; overflow: hidden; }
+.field { position: absolute; inset: 0; background: #f2f1ef; }
+.muted { color: #5f5a52; }
+.w { display: inline-block; }
+.tagline { position: absolute; left: 96px; top: 64px; font-size: 30px; color: #5f5a52; }
+.tagline b { color: #1f1d1a; font-weight: 600; }
+.cap { position: absolute; left: 96px; bottom: 64px; padding: 20px 30px; border-radius: 999px; background: #1f1d1a; color: #ffffff; font-size: 38px; font-weight: 500; letter-spacing: -0.01em; }
+/* the mail window: neutral, not any provider's UI */
+.mw { position: absolute; background: #ffffff; border-radius: 24px; box-shadow: 0 30px 80px rgba(31, 29, 26, 0.12), 0 0 0 1px #e6e4e0; overflow: hidden; }
+.mw-bar { height: 76px; display: flex; align-items: center; gap: 16px; padding: 0 30px; border-bottom: 1px solid #ecebe8; font-size: 26px; font-weight: 600; }
+.mw-bar .av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 20px; font-weight: 600; }
+.mw-bar .who { margin-left: auto; color: #5f5a52; font-weight: 400; font-size: 22px; }
+.mw-cols { display: grid; grid-template-columns: 440px 1fr; height: calc(100% - 76px); }
+.mw-list { border-right: 1px solid #ecebe8; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.row { position: relative; padding: 16px 18px 16px 40px; border-radius: 16px; }
+.row.sel { background: #f2f1ef; }
+.row .dot { position: absolute; left: 16px; top: 26px; width: 11px; height: 11px; border-radius: 50%; background: #a07a2c; }
+.row .from { display: flex; justify-content: space-between; gap: 10px; font-size: 22px; font-weight: 600; }
+.row .from .t { font-weight: 400; color: #5f5a52; font-size: 19px; }
+.row .subj { margin-top: 2px; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .snip { margin-top: 2px; font-size: 18px; color: #5f5a52; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.read .from, .row.read .subj { font-weight: 400; }
+.mw-read { padding: 30px 40px; overflow: hidden; }
+.m-subj { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
+.m-meta { margin-top: 8px; font-size: 21px; color: #5f5a52; }
+.m-body { margin-top: 22px; font-size: 24px; line-height: 1.5; white-space: pre-wrap; }
+.m-body .hl { background: #efe5cf; border-radius: 6px; padding: 0 4px; }
+.composer { margin-top: 26px; border-radius: 18px; box-shadow: inset 0 0 0 2px #1f1d1a; padding: 18px 22px 74px; position: relative; }
+.composer .to { font-size: 19px; color: #5f5a52; }
+.composer .txt { margin-top: 8px; font-size: 30px; line-height: 1.35; min-height: 41px; }
+.composer .txt span { display: none; }
+.caret { display: inline-block; width: 2.5px; height: 32px; background: #1f1d1a; vertical-align: -6px; margin-left: 1px; }
+.send { position: absolute; right: 18px; bottom: 16px; height: 46px; padding: 0 24px; border-radius: 999px; background: #1f1d1a; color: #fff; font-size: 21px; font-weight: 500; display: flex; align-items: center; }
+.sent-tag { position: absolute; right: 18px; bottom: 22px; font-size: 21px; color: #2d5e3e; font-weight: 600; }
+/* the desk: real captures of the live dashboard (1600 css px wide, shown at x1.2) */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; transform-origin: 0 0; }
+.cam img { position: absolute; left: 0; top: 0; width: 1920px; }
+.ring { position: absolute; border-radius: 26px; box-shadow: 0 0 0 4px #a07a2c; }
+#hs-mw .mw-read { position: relative; } #hs-esc, #hs-fin { position: absolute; left: 40px; right: 40px; top: 30px; } #hs-fin .m-body { font-size: 25px; line-height: 1.45; } #hs-esc .m-subj span, .m-subj { }</style>
+  <div id="root" data-composition-id="host" data-width="1920" data-height="1080">
+
+    <div class="mw" data-hold id="hs-mw" style="left:120px;top:80px;width:1680px;height:920px">
+      <div class="mw-bar"><span class="av" style="background:#e6e4e0">H</span>The host’s inbox<span class="who">Inbox</span></div>
+      <div class="mw-cols">
+        <div class="mw-list"><div class="row " id="hs-r2"><span class="dot"></span><div class="from"><span>Basil &amp; Brass RSVP desk</span><span class="t">11:49 pm</span></div><div class="subj">[EV-02] Final headcount</div><div class="snip">G001 | ATTENDING | 2</div></div>
+<div class="row " id="hs-r1"><span class="dot"></span><div class="from"><span>Basil &amp; Brass RSVP desk</span><span class="t">11:49 pm</span></div><div class="subj">[EV-02] ESCALATION [G005]</div><div class="snip">VIP guest has not replied: G005</div></div></div>
+        <div class="mw-read" id="hs-read"><div id="hs-esc"><p class="m-subj">[EV-02] ESCALATION [G005]</p><p class="m-meta">RSVP desk to the host · 11:49 pm</p><div class="m-body">VIP guest has not replied: G005 (Ananya Iyer)
+
+The RSVP window for Client Appreciation Dinner has closed and this VIP did not reply to the invite or 2 reminder(s).
+
+They are NOT counted in the final headcount. It is your call whether to follow up with them personally and add their seat.</div></div><div id="hs-fin"><p class="m-subj">[EV-02] Final headcount</p><p class="m-meta">RSVP desk to the host · 11:49 pm</p><div class="m-body"><span id='hs-rep'>G001 | ATTENDING | 2
+G002 | WAITLISTED | 0
+G003 | DECLINED | 0
+G004 | ATTENDING | 2
+G005 | NO_REPLY | 0
+G006 | DECLINED | 0
+
+Total headcount: 4 (including plus-ones)
+
+Dietary requirements:
+Vegetarian: 2
+Jain: 1</span></div></div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    
+function typeInto(tl, sel, text, start, cps) {
+  const el = document.querySelector(sel);
+  const caret = el.querySelector('.caret');
+  const chars = Array.from(text);
+  chars.forEach((c) => { const s = document.createElement('span'); s.textContent = c; el.insertBefore(s, caret); });
+  const spans = el.querySelectorAll('span:not(.caret)');
+  spans.forEach((s, i) => tl.set(s, { display: 'inline' }, start + i / cps));
+  return start + chars.length / cps;
+}
+
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#hs-mw", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0);
+    gsap.set(["#hs-r1", "#hs-r2", "#hs-esc", "#hs-fin"], { opacity: 0 });
+    tl.fromTo("#hs-r1", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0.9);
+    tl.set("#hs-r1", { attr: { class: "row sel" } }, 1.8);
+    tl.fromTo("#hs-esc", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 1.8);
+    tl.fromTo("#hs-r2", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.7, ease: "expo.out" }, 4.2);
+    tl.set("#hs-r1", { attr: { class: "row read" } }, 5.2);
+    tl.set("#hs-r2", { attr: { class: "row sel" } }, 5.2);
+    tl.to("#hs-esc", { opacity: 0, duration: 0.2 }, 5.2);
+    tl.fromTo("#hs-fin", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 5.3);
+    window.__timelines["host"] = tl;
+  </script>
+</template>

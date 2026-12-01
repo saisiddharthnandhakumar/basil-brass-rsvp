@@ -1,0 +1,67 @@
+{
+  "event": "EV-02",
+  "eventName": "Client Appreciation Dinner",
+  "invite": {
+    "subject": "[EV-02] RSVP: Client Appreciation Dinner",
+    "time": "11:43 pm",
+    "body": "Hi Neha,\n\nYou're invited to Client Appreciation Dinner. Could you reply to this email and let us know:\n\n1. Are you coming?\n2. Are you bringing anyone? If so, how many people?\n3. Any dietary requirements, for you or anyone you bring?\n\nReply in your own words, for example: \"Yes, coming with my wife, she's vegetarian.\"\nPlease reply by 1 Dec, 11:49 pm IST.\n\nIf you'd rather not get any more emails about this event, just reply \"stop\"."
+  },
+  "clarify": {
+    "subject": "[EV-02] RSVP: Client Appreciation Dinner",
+    "time": "11:44 pm",
+    "body": "Hi Arjun,\n\nThanks for your reply. We weren't quite sure whether you'll be able to make it. Could you reply with a clear yes or no, and tell us how many people you're bringing, if anyone?\n\nWe only need a one-line answer. If we still can't tell by 1 Dec, 11:49 pm IST, we'll have to count you as not attending so the caterer gets an accurate number."
+  },
+  "reminder1": {
+    "subject": "[EV-02] RSVP: Client Appreciation Dinner",
+    "time": "11:45 pm",
+    "body": "Hi Ananya,\n\nA quick reminder: we haven't heard back from you about Client Appreciation Dinner.\n\nJust reply to this email and tell us:\n1. Are you coming?\n2. Are you bringing anyone, and how many?\n3. Any dietary requirements?\n\nRSVPs close at 1 Dec, 11:49 pm IST. If we don't hear from you by then, we won't be able to hold a seat.\n\nReply \"stop\" if you'd rather not hear from us about this event.\n\nWarm regards,\nBasil & Brass Events"
+  },
+  "reminder2": {
+    "subject": "[EV-02] RSVP: Client Appreciation Dinner",
+    "time": "11:46 pm",
+    "body": "Hi Ananya,\n\nOne last reminder: we haven't heard back from you about Client Appreciation Dinner.\n\nJust reply to this email and tell us:\n1. Are you coming?\n2. Are you bringing anyone, and how many?\n3. Any dietary requirements?\n\nRSVPs close at 1 Dec, 11:49 pm IST. If we don't hear from you by then, we won't be able to hold a seat.\n\nThis is the last reminder we'll send.\n\nReply \"stop\" if you'd rather not hear from us about this event."
+  },
+  "escalation": {
+    "subject": "[EV-02] ESCALATION [G005]",
+    "time": "11:49 pm",
+    "body": "VIP guest has not replied: G005 (Ananya Iyer)\n\nThe RSVP window for Client Appreciation Dinner has closed and this VIP did not reply to the invite or 2 reminder(s).\n\nThey are NOT counted in the final headcount. It is your call whether to follow up with them personally and add their seat."
+  },
+  "final": {
+    "subject": "[EV-02] Final headcount",
+    "time": "11:49 pm",
+    "body": "G001 | ATTENDING | 2\nG002 | WAITLISTED | 0\nG003 | DECLINED | 0\nG004 | ATTENDING | 2\nG005 | NO_REPLY | 0\nG006 | DECLINED | 0\n\nTotal headcount: 4 (including plus-ones)\n\nDietary requirements:\nVegetarian: 2\nJain: 1\n\nStatuses: ATTENDING = confirmed seat (number includes plus-ones). WAITLISTED = wanted to come but the venue was full. DECLINED = said no, or stayed unclear after one clarification. NO_REPLY = never answered.\n\nThis report went only to you. The system never contacts the caterer.\n\nBasil & Brass RSVP system",
+    "report": "G001 | ATTENDING | 2\nG002 | WAITLISTED | 0\nG003 | DECLINED | 0\nG004 | ATTENDING | 2\nG005 | NO_REPLY | 0\nG006 | DECLINED | 0\n\nTotal headcount: 4 (including plus-ones)\n\nDietary requirements:\nVegetarian: 2\nJain: 1"
+  },
+  "replies": {
+    "G001": "Yes, coming with my husband. We're both vegetarian.",
+    "G004": "Haan, I'll come! +1, my colleague is Jain.",
+    "G003": "Sorry, travelling that week. Can't make it.",
+    "G002a": "Maybe, let me check my calendar.",
+    "G006": "Please stop emailing me.",
+    "G002b": "Yes, I'll be there. Just me."
+  },
+  "geom": {
+    "seats": [
+      736,
+      589
+    ],
+    "ring_seats": [
+      318,
+      360,
+      850,
+      220
+    ],
+    "row_G001": [
+      960,
+      1240
+    ],
+    "needs": [
+      960,
+      1014
+    ],
+    "window": [
+      1405,
+      589
+    ]
+  }
+}

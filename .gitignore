@@ -53,3 +53,5 @@ next-env.d.ts
 /demo/node_modules/
 /.claude/skills/
 skills-lock.json
+/demo2/renders/
+/demo2/.hyperframes/

@@ -1,0 +1,22 @@
+{
+  "provider": "gemini",
+  "tts_model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "lang": "en",
+  "style": "A friendly student presenting their own product demo, with a natural Indian English accent. Calm, clear and confident, at a relaxed pace, with a short pause between sentences.",
+  "lines": [
+    { "id": "hook", "text": "One event in three gets the wrong headcount, and the caterer over-orders by forty to sixty thousand rupees. Here's how the Basil and Brass RSVP desk fixes that." },
+    { "id": "upload", "text": "The host drops one spreadsheet on the desk, with the guest list and the event details. It's checked first, so a broken file never reaches a guest." },
+    { "id": "invite", "text": "Seconds later, every guest gets a real email, asking three things. Are you coming, how many are you bringing, and any dietary needs?" },
+    { "id": "neha", "text": "Guests just reply in their own words. Neha is coming with her husband, and they're both vegetarian." },
+    { "id": "desk1", "text": "On the host's dashboard, her reply is read straight away. Two seats fill, and the vegetarian meals are counted." },
+    { "id": "burst", "text": "Rohan replies in Hinglish with a plus one, and Priya can't make it. Both are understood, and Priya is never emailed again." },
+    { "id": "arjun", "text": "A maybe isn't good enough for a caterer. So Arjun gets exactly one clarifying email, and he answers it." },
+    { "id": "desk2", "text": "The dashboard shows who needs the host's attention. With only four seats, Arjun said yes last, so he would be waitlisted." },
+    { "id": "silent", "text": "Ananya, a VIP, stays silent, so she gets two reminders, and no more. Vikram asked to stop, so he is left alone." },
+    { "id": "close", "text": "When the window closes, the seats are final. VIPs first, then everyone else in the order they replied." },
+    { "id": "host", "text": "The host gets an escalation for the silent VIP straight away, then one final headcount email, with the total and every dietary need. It never goes to the caterer." },
+    { "id": "end", "text": "That's the Basil and Brass RSVP desk, live on Vercel. Thanks for watching." }
+  ],
+  "bgm": { "mode": "none" }
+}
